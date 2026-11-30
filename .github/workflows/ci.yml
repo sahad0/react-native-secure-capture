@@ -86,6 +86,14 @@ jobs:
       - name: Finalize Android SDK
         run: |
           /bin/bash -c "yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null"
+          # Install the NDK up front. Letting Gradle fetch it mid-build has
+          # failed on runners with a corrupt download, so retry here instead.
+          for attempt in 1 2 3; do
+            $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;27.1.12297006" "cmake;3.22.1" > /dev/null && break
+            echo "sdkmanager attempt $attempt failed, retrying"
+            sleep 10
+          done
+          test -d "$ANDROID_HOME/ndk/27.1.12297006"
 
 
       - name: Cache Gradle
