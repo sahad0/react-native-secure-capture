@@ -1,0 +1,20 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <uses-permission android:name="android.permission.CAMERA" />
+  <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+  <!-- The app can still install on devices without a camera; capture rejects with E_CAMERA_UNAVAILABLE. -->
+  <uses-feature
+    android:name="android.hardware.camera.any"
+    android:required="false" />
+
+  <application>
+    <activity
+      android:name="com.securecapture.capture.CaptureActivity"
+      android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+      android:excludeFromRecents="true"
+      android:exported="false"
+      android:screenOrientation="portrait"
+      android:theme="@style/SecureCapture.Theme" />
+  </application>
+</manifest>
